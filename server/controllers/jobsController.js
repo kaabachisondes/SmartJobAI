@@ -24,10 +24,7 @@ export const getJobs = async (req, res) => {
     }
 
     if (location) {
-      filter.$or = [
-        ...(filter.$or || []),
-        { location: { $regex: location, $options: "i" } },
-      ];
+      filter.location = { $regex: location, $options: "i" };
       if (location.toLowerCase().includes("remote")) {
         filter.remote = true;
       }
@@ -61,6 +58,85 @@ export const getJobById = async (req, res) => {
     }
 
     res.json(job);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+export const createJob = async (req, res) => {
+  try {
+    const {
+      title,
+      company,
+      companyInitials,
+      location,
+      remote,
+      category,
+      experience,
+      salaryMin,
+      salaryMax,
+      type,
+      summary,
+      description,
+      requirements,
+      benefits,
+      skills,
+    } = req.body;
+
+    if (!title || !company || !location || !category || !experience || !salaryMin || !salaryMax || !summary) {
+      return res.status(400).json({ message: "Please fill all required fields" });
+    }
+
+    const slug =
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "") +
+      "-" +
+      Date.now().toString(36);
+
+    const job = await Job.create({
+      slug,
+      title,
+      company,
+      companyInitials: companyInitials || company.slice(0, 2).toUpperCase(),
+      location,
+      remote: remote || false,
+      category,
+      experience,
+      salaryMin: Number(salaryMin),
+      salaryMax: Number(salaryMax),
+      type: type || "Full-time",
+      postedDaysAgo: 0,
+      matchScore: 70,
+      summary,
+      description: Array.isArray(description)
+        ? description
+        : description
+        ? [description]
+        : [],
+      requirements: Array.isArray(requirements)
+        ? requirements
+        : requirements
+        ? [requirements]
+        : [],
+      benefits: Array.isArray(benefits)
+        ? benefits
+        : benefits
+        ? [benefits]
+        : [],
+      skills: Array.isArray(skills)
+        ? skills
+        : skills
+        ? String(skills)
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [],
+      isActive: true,
+    });
+
+    res.status(201).json(job);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

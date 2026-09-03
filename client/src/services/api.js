@@ -31,6 +31,8 @@ export const api = {
   register: (body) => request("/auth/register", { method: "POST", body: JSON.stringify(body) }),
   login: (body) => request("/auth/login", { method: "POST", body: JSON.stringify(body) }),
   getMe: () => request("/auth/me"),
+  createJob: (body) => request("/jobs", { method: "POST", body: JSON.stringify(body) }),
+
 
   // Jobs
   getJobs: (params = {}) => {

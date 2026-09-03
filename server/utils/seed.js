@@ -2,8 +2,7 @@ import dotenv from "dotenv";
 import { connectDB } from "../config/db.js";
 import Job from "../models/Job.js";
 
-dotenv.config({ path: "../.env" });
-
+dotenv.config();
 const jobs = [
   {
     id: "senior-frontend-engineer-northwind",

@@ -136,6 +136,11 @@ export function Header() {
                 Get started
               </Link>
             )}
+            {user && (role === "employer" || role === "admin") && (
+  <Button asChild variant="outline" className="hidden sm:flex">
+    <Link to="/post-job">Post a job</Link>
+  </Button>
+)}
           </nav>
         </div>
       )}
