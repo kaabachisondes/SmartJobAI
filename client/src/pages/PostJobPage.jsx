@@ -51,12 +51,13 @@ export default function PostJobPage() {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
-  // حماية الصفحة
   if (!user) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <h1 className="text-2xl font-bold">Sign in required</h1>
-        <p className="text-muted-foreground mt-2">You need an employer account to post jobs.</p>
+        <p className="text-muted-foreground mt-2">
+          You need an employer account to post jobs.
+        </p>
         <Button className="mt-6" onClick={() => navigate("/auth?mode=login")}>
           Sign in
         </Button>
@@ -69,7 +70,7 @@ export default function PostJobPage() {
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <h1 className="text-2xl font-bold">Employers only</h1>
         <p className="text-muted-foreground mt-2">
-          Only employer accounts can post jobs. Register as an employer.
+          Only employer accounts can post jobs.
         </p>
       </div>
     );
@@ -85,8 +86,14 @@ export default function PostJobPage() {
         salaryMax: Number(form.salaryMax),
         description: form.description.split("\n").filter(Boolean),
         requirements: form.requirements.split("\n").filter(Boolean),
-        benefits: form.benefits.split(",").map((s) => s.trim()).filter(Boolean),
-        skills: form.skills.split(",").map((s) => s.trim()).filter(Boolean),
+        benefits: form.benefits
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+        skills: form.skills
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
       };
 
       await api.createJob(payload);
@@ -103,7 +110,7 @@ export default function PostJobPage() {
     <div className="mx-auto max-w-2xl px-4 py-10">
       <h1 className="text-3xl font-extrabold">Post a new job</h1>
       <p className="text-muted-foreground mt-2 text-sm">
-        Fill the form below to publish a job offer.
+        Fill the form to publish a job offer.
       </p>
 
       <form onSubmit={handleSubmit} className="card-elevated mt-8 space-y-5 p-6">
@@ -143,7 +150,7 @@ export default function PostJobPage() {
             <Input
               value={form.location}
               onChange={(e) => update("location", e.target.value)}
-              placeholder="Berlin, Germany"
+              placeholder="Tunis, Tunisia"
               required
             />
           </div>
@@ -162,10 +169,14 @@ export default function PostJobPage() {
           <div className="space-y-2">
             <Label>Category *</Label>
             <Select value={form.category} onValueChange={(v) => update("category", v)}>
-              <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
               <SelectContent>
                 {CATEGORIES.map((c) => (
-                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                  <SelectItem key={c} value={c}>
+                    {c}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -173,10 +184,14 @@ export default function PostJobPage() {
           <div className="space-y-2">
             <Label>Experience *</Label>
             <Select value={form.experience} onValueChange={(v) => update("experience", v)}>
-              <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
               <SelectContent>
                 {EXPERIENCES.map((e) => (
-                  <SelectItem key={e} value={e}>{e}</SelectItem>
+                  <SelectItem key={e} value={e}>
+                    {e}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -184,10 +199,14 @@ export default function PostJobPage() {
           <div className="space-y-2">
             <Label>Type</Label>
             <Select value={form.type} onValueChange={(v) => update("type", v)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 {TYPES.map((t) => (
-                  <SelectItem key={t} value={t}>{t}</SelectItem>
+                  <SelectItem key={t} value={t}>
+                    {t}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>

@@ -24,6 +24,8 @@ export function Header() {
   const { user, role, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  console.log("USER ROLE:", user?.role);
+  console.log("USER:", user);
 
   function handleSignOut() {
     logout();
@@ -70,6 +72,11 @@ export function Header() {
           >
             {theme === "dark" ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
           </Button>
+          {user?.role === "employer" || user?.role === "admin" ? (
+    <Button asChild variant="outline" className="rounded-xl">
+      <Link to="/post-job">Post a job</Link>
+    </Button>
+  ) : null}
 
           {user ? (
             <DropdownMenu>
@@ -126,6 +133,7 @@ export function Header() {
               >
                 {link.label}
               </Link>
+              
             ))}
             {!user && (
               <Link
@@ -140,6 +148,13 @@ export function Header() {
   <Button asChild variant="outline" className="hidden sm:flex">
     <Link to="/post-job">Post a job</Link>
   </Button>
+)}
+{/* زر Post a job — يظهر فقط للـ employer */}
+{user && (role === "employer" || role === "admin") && (
+  <Button asChild variant="outline">
+    <Link to="/post-job">Post a job</Link>
+  </Button>
+  
 )}
           </nav>
         </div>

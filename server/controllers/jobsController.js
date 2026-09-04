@@ -135,6 +135,7 @@ export const createJob = async (req, res) => {
         : [],
       isActive: true,
       createdBy: req.user._id,
+      
     });
 
     res.status(201).json(job);

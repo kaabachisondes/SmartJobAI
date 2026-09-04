@@ -42,4 +42,9 @@ export const api = {
     return request(`/jobs${query ? `?${query}` : ""}`);
   },
   getJob: (id) => request(`/jobs/${id}`),
+  createJob: (body) =>
+  request("/jobs", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }),
 };
